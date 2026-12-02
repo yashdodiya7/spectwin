@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectwin"
+version = "0.1.0"
+description = "Spec-grounded digital twin agent: photo + product spec -> verified parametric CAD twin"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    # core / contracts
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "numpy>=2.0",                 # nlopt>=2.9 (cadquery dep) requires numpy 2
+    # perception
+    "opencv-contrib-python>=4.9", # includes cv2.aruco
+    "pillow>=10.0",
+    # CAD + geometry
+    "cadquery>=2.6",
+    "trimesh>=4.0",
+    # exports
+    "ifcopenshell>=0.8",
+    "lxml>=5.0",                  # URDF writing
+    # agent / LLM
+    "langgraph>=0.2",
+    "anthropic>=0.40",
+    # app / eval
+    "streamlit>=1.35",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+sim = ["pybullet>=3.2.6"]
+pointcloud = ["open3d>=0.18"]
+sam = ["torch>=2.2", "segment-anything>=1.0"]
+gemini = ["google-genai>=0.3"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+include = ["spectwin*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

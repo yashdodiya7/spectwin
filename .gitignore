@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+.pytest_cache/
+.ruff_cache/
+outputs/*
+!outputs/.gitkeep
+# model weights
+*.pth
+*.pt
